@@ -7,7 +7,7 @@ import Modal from './components/Modal';
 import { User } from './types';
 
 type ModalType = 'login' | 'signup' | null;
-export type PageType = 'dashboard' | 'design' | 'about' | 'branding' | 'content' | 'growth';
+export type PageType = 'dashboard' | 'design' | 'about' | 'branding' | 'content' | 'growth' | 'settings';
 
 const App: React.FC = () => {
   const [isAuthenticated, setIsAuthenticated] = useState<boolean>(false);

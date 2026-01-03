@@ -5,6 +5,7 @@ import LogoIcon from './icons/LogoIcon';
 import CloseIcon from './icons/CloseIcon';
 import { User } from '../types';
 import UserAvatar from './UserAvatar';
+import SettingsIcon from './icons/SettingsIcon';
 
 interface SidebarProps {
   isOpen: boolean;
@@ -84,6 +85,7 @@ const Sidebar: React.FC<SidebarProps> = ({ isOpen, activePage, setActivePage, se
             <NavLink icon={<ContentIcon />} label="Content AI" page="content" activePage={activePage} onClick={() => handleNavClick('content')} />
             <NavLink icon={<GrowthIcon />} label="Growth Hub" page="growth" activePage={activePage} onClick={() => handleNavClick('growth')} />
             <div className="pt-2 border-t border-secondary-light/20">
+              <NavLink icon={<SettingsIcon />} label="Settings" page="settings" activePage={activePage} onClick={() => handleNavClick('settings')} />
               <NavLink icon={<AboutIcon />} label="About" page="about" activePage={activePage} onClick={() => handleNavClick('about')} />
             </div>
           </nav>

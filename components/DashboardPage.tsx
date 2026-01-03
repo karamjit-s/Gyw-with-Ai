@@ -11,8 +11,11 @@ import AboutPage from './pages/AboutPage';
 import BrandingPage from './pages/BrandingPage';
 import ContentPage from './pages/ContentPage';
 import GrowthPage from './pages/GrowthPage';
+import AccountSettingsPage from './pages/AccountSettingsPage';
 import { User } from '../types';
 import UserAvatar from './UserAvatar';
+import SettingsIcon from './icons/SettingsIcon';
+
 
 interface DashboardPageProps {
   isAuthenticated: boolean;
@@ -35,7 +38,7 @@ const DashboardPage: React.FC<DashboardPageProps> = ({ isAuthenticated, user, on
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               <Card title="My Websites" description="View and manage your projects" icon={<WebsiteIcon/>} />
               <Card title="Analytics" description="Track your site's performance" icon={<AnalyticsIcon/>} />
-              <Card title="Account Settings" description="Manage your profile and billing" icon={<SettingsIcon/>} />
+              <Card title="Account Settings" description="Manage your profile and billing" icon={<SettingsIcon/>} onClick={() => setActivePage('settings')} />
             </div>
             
             <div className="grid grid-cols-1 lg:grid-cols-5 gap-6 mt-6">
@@ -60,6 +63,8 @@ const DashboardPage: React.FC<DashboardPageProps> = ({ isAuthenticated, user, on
         return <ContentPage />;
       case 'growth':
         return <GrowthPage />;
+      case 'settings':
+        return <AccountSettingsPage user={user} onLogout={onLogout} />;
       case 'about':
         return <AboutPage />;
       default:
@@ -73,11 +78,12 @@ const DashboardPage: React.FC<DashboardPageProps> = ({ isAuthenticated, user, on
     branding: "Branding Kit",
     content: "Content AI",
     growth: "Growth Hub",
+    settings: "Account Settings",
     about: "About GYW"
   };
 
-  const Card = ({ title, description, icon }: { title: string; description: string; icon: React.ReactElement; }) => (
-    <div className="bg-secondary p-6 rounded-lg border border-secondary-light/30 shadow-lg hover:shadow-primary/20 hover:border-primary/50 transition-all duration-300 transform hover:-translate-y-1">
+  const Card = ({ title, description, icon, onClick }: { title: string; description: string; icon: React.ReactElement; onClick?: () => void }) => {
+    const content = (
       <div className="flex items-center space-x-4">
         <div className="bg-secondary-light p-3 rounded-full text-primary">{icon}</div>
         <div>
@@ -85,13 +91,24 @@ const DashboardPage: React.FC<DashboardPageProps> = ({ isAuthenticated, user, on
           <p className="text-text-secondary text-sm">{description}</p>
         </div>
       </div>
-    </div>
-  );
+    );
+    
+    const baseClasses = "bg-secondary p-6 rounded-lg border border-secondary-light/30 shadow-lg hover:shadow-primary/20 hover:border-primary/50 transition-all duration-300 transform hover:-translate-y-1";
+
+    if (onClick) {
+        return (
+            <button onClick={onClick} className={`${baseClasses} text-left w-full`}>
+                {content}
+            </button>
+        );
+    }
+
+    return <div className={baseClasses}>{content}</div>;
+  };
   
   const WebsiteIcon = () => <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9V3m0 18a9 9 0 009-9m-9 9a9 9 0 00-9-9" /></svg>;
   const AnalyticsIcon = () => <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z" /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z" /></svg>;
-  const SettingsIcon = () => <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /></svg>;
-
+  
   return (
     <div className="min-h-screen w-full flex">
       <Sidebar isOpen={isSidebarOpen} activePage={activePage} setActivePage={setActivePage} setSidebarOpen={setSidebarOpen} user={user} />
